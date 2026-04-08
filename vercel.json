@@ -1,0 +1,14 @@
+{
+  "name": "studio-classic-academia",
+  "version": 2,
+  "buildCommand": "echo 'Static HTML site'",
+  "public": true,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "studio-classic-academia",
+  "version": "1.0.0",
+  "description": "Site profissional da Studio Classic Academia em Uberaba - MG",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 3000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": [
+    "academia",
+    "fitness",
+    "personal-training",
+    "uberaba"
+  ],
+  "author": "Studio Classic Academia",
+  "license": "MIT",
+  "homepage": "https://studioclassicacademia.com.br"
+}
