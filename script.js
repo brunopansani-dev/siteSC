@@ -128,5 +128,5 @@ function sendWhatsApp() {
   let text = msg;
   if (name) text = `Olá! Meu nome é ${name}. ` + text;
   if (phone) text += ` Meu telefone: ${phone}`;
-  window.open('https://wa.me/5534996948490?text=' + encodeURIComponent(text), '_blank');
+  window.open('https://wa.me/34996948490?text=' + encodeURIComponent(text), '_blank');
 }
