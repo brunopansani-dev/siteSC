@@ -136,20 +136,36 @@ function startCounter(el) {
 (function() {
   const el = document.getElementById('typedText');
   if (!el) return;
-  const phrases = ['Emagrecer', 'Hipertrofiar', 'Ganhar Saúde', 'Se Superar', 'Transformar'];
-  let pi = 0, ci = 0, deleting = false;
+  const phrases = ['Emagrecer', 'Hipertrofiar', 'Ganhar saúde', 'Se superar', 'Transformar', 'Ficar em forma'];
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+
   function type() {
-    const phrase = phrases[pi];
+    const current = phrases[phraseIndex];
+    el.textContent = current.slice(0, charIndex);
+
     if (!deleting) {
-      el.textContent = phrase.slice(0, ++ci);
-      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+      if (charIndex < current.length) {
+        charIndex += 1;
+        setTimeout(type, 100);
+      } else {
+        deleting = true;
+        setTimeout(type, 1500);
+      }
     } else {
-      el.textContent = phrase.slice(0, --ci);
-      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+      if (charIndex > 0) {
+        charIndex -= 1;
+        setTimeout(type, 70);
+      } else {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(type, 300);
+      }
     }
-    setTimeout(type, deleting ? 60 : 100);
   }
-  setTimeout(type, 1000);
+
+  type();
 })();
 
 /* ===== CARROSSEL ===== */
@@ -225,7 +241,7 @@ function sendWhatsApp() {
   let text = msg;
   if (name) text = `Olá! Meu nome é ${name}. ` + text;
   if (phone) text += ` Meu telefone: ${phone}`;
-  window.open('https://wa.me/5534996948490?text=' + encodeURIComponent(text), '_blank');
+  window.open('https://wa.me/55349998808640?text=' + encodeURIComponent(text), '_blank');
 }
 
 /* ===== PARALLAX SUAVE NO HERO ===== */

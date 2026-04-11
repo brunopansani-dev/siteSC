@@ -130,7 +130,7 @@ nav a:hover::after { width: 100%; }
 
 /* ===== HERO ===== */
 #inicio {
-  min-height: 100vh; position: relative;
+  min-height: 40vh; position: relative;
   background: linear-gradient(135deg, #000 0%, #0a0a0a 50%, #061000 100%);
   display: flex; align-items: center; overflow: visible;
 }
@@ -154,7 +154,12 @@ nav a:hover::after { width: 100%; }
   animation: glowPulse 5s ease-in-out infinite reverse;
 }
 @keyframes glowPulse { 0%,100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
-.hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 2rem; padding-top: 72px; will-change: transform, opacity; }
+.hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 2rem; padding-top: 28px; will-change: transform, opacity; }
+#inicio .hero-content, #inicio .hero-content * {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
   background: rgba(110,250,20,0.07); border: 1px solid rgba(110,250,20,0.2);
