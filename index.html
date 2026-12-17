@@ -3,569 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Classic Academia | Uberaba - MG</title>
-  <meta name="description" content="Academia personalizada em Uberaba - MG. Equipamentos modernos, instrutores qualificados e programas personalizados para seu objetivo. Av. da Saudade, 1060." />
+  <title>Studio Classic Academia | Academia personalizada em Uberaba - MG</title>
+  <meta name="description" content="Academia personalizada em Uberaba - MG. Treino individual, instrutores qualificados e programas como o Projeto 120 Dias. Av. da Saudade, 1060." />
+  <meta name="theme-color" content="#0b0c0b" />
   <meta property="og:title" content="Studio Classic Academia | Uberaba - MG" />
-  <meta property="og:description" content="Dedicada a fornecer resultados personalizados para cada cliente. Conheça nossos programas." />
+  <meta property="og:description" content="Resultados personalizados para cada aluno. Conheça nossos programas e planos." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://academiaemuberaba.com.br" />
+  <meta property="og:image" content="img/logo.png" />
+  <link rel="icon" href="img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<!-- BARRA DE PROGRESSO -->
-<div id="scrollProgress"></div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- ===== HEADER ===== -->
-<header id="header">
-  <div class="header-inner">
-    <a href="#inicio" class="logo">
-      <img class="logo-img" src="logo_original_sem_fundo.png" alt="Studio Classic Academia Logo" style="height: 80px; width: auto;" />
+<!-- ================= TOPO ================= -->
+<header class="topo" id="topo">
+  <div class="container topo-inner">
+    <a href="#inicio" class="marca" aria-label="Studio Classic Academia, início">
+      <img src="img/logo.png" alt="Studio Classic Academia" width="800" height="230" />
     </a>
-    <nav>
-      <a href="#inicio">Início</a>
+
+    <nav class="menu" id="menu" aria-label="Principal">
       <a href="#sobre">Sobre</a>
-      <a href="#modalidades">Modalidades</a>
+      <a href="#programas">Programas</a>
       <a href="#planos">Planos</a>
       <a href="#depoimentos">Depoimentos</a>
+      <a href="#horarios">Horários</a>
       <a href="#contato">Contato</a>
+      <a class="btn btn-verde menu-cta" data-wa="Olá! Gostaria de agendar uma visita." target="_blank" rel="noopener">Agendar visita</a>
     </nav>
-    <a href="https://wa.me/55349998808640?text=Olá! Gostaria de agendar uma visita." target="_blank" class="btn-cta">Agende uma visita</a>
-    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </div>
+
+    <span class="status" data-status hidden></span>
+    <a class="btn btn-verde topo-cta" data-wa="Olá! Gostaria de agendar uma visita." target="_blank" rel="noopener">Agendar visita</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
   </div>
 </header>
 
-<!-- Menu Mobile -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#inicio" onclick="closeMenu()">Início</a>
-  <a href="#sobre" onclick="closeMenu()">Sobre</a>
-  <a href="#modalidades" onclick="closeMenu()">Modalidades</a>
-  <a href="#planos" onclick="closeMenu()">Planos</a>
-  <a href="#depoimentos" onclick="closeMenu()">Depoimentos</a>
-  <a href="#contato" onclick="closeMenu()">Contato</a>
-  <a href="https://wa.me/55349998808640" target="_blank" class="btn-cta">Agende uma visita</a>
-</div>
+<main id="conteudo">
 
-<!-- ===== HERO ===== -->
-<section id="inicio">
-  <canvas id="heroCanvas"></canvas>
-  <div class="hero-pattern"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="stars">★★★★★</span>
-      4,7 no Google &nbsp;|&nbsp; +120 avaliações
-    </div>
-    <img src="logo_original_sem_fundo.png" alt="Studio Classic Academia" style="height: 96px; width: auto; margin: 1.5rem 0; display: block; opacity: 0.95; filter: drop-shadow(0 4px 16px rgba(110,250,20,0.2));" />
-    <h1 class="hero-title">
-      TRANSFORME<br>SEU CORPO.
-      <span class="line2">TRANSFORME<br>SUA VIDA.</span>
-    </h1>
-    <div class="hero-typed-line">
-      PRONTO PARA&nbsp;<span><span id="typedText"></span><span class="typed-cursor"></span></span>
-    </div>
-    <p class="hero-subtitle">Academia personalizada em Uberaba com profissionais altamente qualificados e equipamentos modernos para você alcançar seus resultados.</p>
-    <div class="hero-buttons">
-      <a href="https://wa.me/55349998808640?text=Olá! Quero começar a treinar." target="_blank" class="btn-primary">
-        Quero começar agora
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+<!-- ================= INÍCIO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero-fundo" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-texto">
+      <a class="selo" href="#depoimentos">
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <span><b data-info="google.nota"></b> no Google · <span data-info="google.avaliacoes"></span>+ avaliações</span>
       </a>
-      <a href="#planos" class="btn-outline">Conheça os planos</a>
+
+      <h1 class="hero-titulo">
+        Transforme seu corpo.<br />
+        <span class="verde">Transforme sua vida.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Academia personalizada em Uberaba. Cada aluno tem um treino pensado para o próprio corpo,
+        com instrutores que acompanham de perto cada etapa.
+      </p>
+
+      <div class="hero-botoes">
+        <a class="btn btn-verde btn-grande" data-wa="Olá! Quero começar a treinar na Studio Classic." target="_blank" rel="noopener">
+          Quero começar agora
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-contorno btn-grande" href="#planos">Ver planos</a>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="hero-stat-number">500+</div>
-        <div class="hero-stat-label">Alunos ativos</div>
+
+    <!-- Painel ao lado do título: preenchido pelo script com os dados de conteudo.js -->
+    <div class="hero-painel" aria-label="Destaques">
+      <div class="cartao cartao-hoje">
+        <div class="cartao-rotulo">Hoje</div>
+        <div class="cartao-hoje-status" data-status-grande></div>
+        <div class="cartao-hoje-horario" data-hoje></div>
+        <a href="#horarios" class="link-seta">Ver todos os horários →</a>
       </div>
-      <div class="hero-stat">
-        <div class="hero-stat-number">10+</div>
-        <div class="hero-stat-label">Anos de experiência</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-number">4,7★</div>
-        <div class="hero-stat-label">Avaliação Google</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-number">5</div>
-        <div class="hero-stat-label">Programas</div>
-      </div>
+      <div class="numeros" id="numeros"></div>
     </div>
   </div>
 </section>
 
-<!-- ===== SOBRE ===== -->
-<section id="sobre">
-  <div class="container">
-    <div class="sobre-grid">
-      <div class="sobre-visual fade-left">
-        <div class="sobre-visual-bg"></div>
-        <div class="sobre-visual-pattern"></div>
-        <div class="sobre-big-text">SC</div>
-        <div class="sobre-central">
-          <img class="logo-img" src="logo_original_sem_fundo.png" alt="Studio Classic Academia Logo" style="height: 100px; width: auto; display: block; margin: 0 auto;" />
-          <div class="sobre-divider"></div>
-          <p class="sobre-tagline">Dedicada a fornecer resultados personalizados para cada cliente</p>
-          <div class="sobre-badges">
-            <div class="sobre-badge">
-              <div class="sobre-badge-num" data-target="500">0</div>
-              <div class="sobre-badge-lbl">Alunos</div>
-            </div>
-            <div class="sobre-badge">
-              <div class="sobre-badge-num" data-target="120">0</div>
-              <div class="sobre-badge-lbl">Avaliações</div>
-            </div>
-            <div class="sobre-badge">
-              <div class="sobre-badge-num" data-target="10">0</div>
-              <div class="sobre-badge-lbl">Anos</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="sobre-text fade-right">
-        <div class="section-tag">Sobre nós</div>
-        <h2 class="section-title">Uma academia feita pra você</h2>
-        <p>A Studio Classic Academia é dedicada a fornecer resultados personalizados para cada cliente. Acreditamos que cada corpo é único e merece um programa pensado especialmente para seus objetivos.</p>
-        <p>Com ampla variedade de equipamentos modernos e instalações de primeira qualidade, nossos treinadores altamente qualificados estão prontos para guiar você em cada etapa da sua jornada — seja emagrecer, tonificar ou melhorar sua saúde e qualidade de vida.</p>
-        <div class="diferenciais">
-          <div class="diferencial fade-up">
-            <div class="diferencial-icon">🏋️</div>
-            <h4>Equipamentos Modernos</h4>
-          </div>
-          <div class="diferencial fade-up">
-            <div class="diferencial-icon">👩‍🏫</div>
-            <h4>Instrutores Qualificados</h4>
-          </div>
-          <div class="diferencial fade-up">
-            <div class="diferencial-icon">🎯</div>
-            <h4>Resultado Personalizado</h4>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CONTADORES ===== -->
-<div class="counters">
-  <div class="container">
-    <div class="counters-grid">
-      <div class="counter-item fade-up">
-        <div class="counter-number" data-target="500">0</div>
-        <div class="counter-label">Alunos Satisfeitos</div>
-      </div>
-      <div class="counter-item fade-up">
-        <div class="counter-number" data-target="10">0</div>
-        <div class="counter-label">Anos de Mercado</div>
-      </div>
-      <div class="counter-item fade-up">
-        <div class="counter-number" data-target="120">0</div>
-        <div class="counter-label">Avaliações Google</div>
-      </div>
-      <div class="counter-item fade-up">
-        <div class="counter-number" data-target="5">0</div>
-        <div class="counter-label">Programas Exclusivos</div>
-      </div>
-    </div>
-  </div>
+<!-- Faixa com o nome dos programas -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa-trilho" id="faixa"></div>
 </div>
 
-<!-- ===== MODALIDADES ===== -->
-<section id="modalidades">
-  <div class="container">
-    <div class="section-header center">
-      <div class="section-tag">Programas</div>
-      <h2 class="section-title">Modalidades e programas</h2>
-      <p class="section-subtitle">Cada programa foi desenvolvido para atender diferentes objetivos e perfis. Encontre o ideal para você.</p>
-      <img src="logo_original_sem_fundo.png" alt="Studio Classic Academia" style="height: 68px; width: auto; margin: 2rem auto 0; display: block; opacity: 0.85;" />
+<!-- ================= SOBRE ================= -->
+<section class="secao" id="sobre">
+  <div class="container sobre-grid">
+    <div class="revelar">
+      <p class="etiqueta">Sobre nós</p>
+      <h2 class="titulo">Uma academia feita para você</h2>
     </div>
-    <div class="modalidades-grid">
+    <div class="sobre-texto revelar">
+      <p>
+        A Studio Classic Academia existe para entregar <strong>resultados personalizados</strong>.
+        Acreditamos que cada corpo é único e merece um programa pensado para os seus objetivos.
+      </p>
+      <p>
+        Equipamentos modernos, estrutura de qualidade e instrutores preparados para acompanhar você em cada etapa,
+        seja para emagrecer, ganhar força ou viver com mais saúde.
+      </p>
+    </div>
+  </div>
 
-      <div class="modalidade-card fade-up">
-        <div class="modal-icon">
-          <!-- Projeto Vida: coração com pulso -->
-          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><polyline points="2 12 5 12 7 8 9 16 11 12 13 12"/></svg>
-        </div>
-        <h3>Projeto Vida</h3>
-        <p>Programa completo voltado para saúde, longevidade e qualidade de vida. Ideal para quem quer manter uma rotina saudável de forma prazerosa e consistente.</p>
-        <a href="https://wa.me/55349998808640?text=Quero saber mais sobre o Projeto Vida" target="_blank" class="btn-sm">Saiba mais</a>
-      </div>
-
-      <div class="modalidade-card fade-up">
-        <div class="modal-icon">
-          <!-- Academia Personalizada: pessoa com estrela -->
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><polyline points="15 13 17 16 21 11"/></svg>
-        </div>
-        <h3>Academia Personalizada</h3>
-        <p>Treino 100% individualizado com acompanhamento próximo do seu instrutor. Cada exercício, carga e progressão é pensado para o seu corpo e seus objetivos.</p>
-        <a href="https://wa.me/55349998808640?text=Quero saber mais sobre a Academia Personalizada" target="_blank" class="btn-sm">Saiba mais</a>
-      </div>
-
-      <div class="modalidade-card fade-up">
-        <div class="modal-icon">
-          <!-- Projeto 120 Dias: calendário com check -->
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
-        </div>
-        <h3>Projeto 120 Dias</h3>
-        <p>Transformação real em 4 meses com protocolo intensivo e acompanhamento diário. Programa estruturado com metas claras para resultados visíveis e duradouros.</p>
-        <a href="https://wa.me/55349998808640?text=Quero saber mais sobre o Projeto 120 Dias" target="_blank" class="btn-sm">Saiba mais</a>
-      </div>
-
-      <div class="modalidade-card fade-up">
-        <div class="modal-icon">
-          <!-- Treino Personalizado: halter correto -->
-          <svg viewBox="0 0 24 24">
-            <line x1="6.5" y1="12" x2="17.5" y2="12" stroke-linecap="round"/>
-            <rect x="2" y="9.5" width="3" height="5" rx="1.5"/>
-            <rect x="4.5" y="10.5" width="2" height="3" rx="1"/>
-            <rect x="19" y="9.5" width="3" height="5" rx="1.5"/>
-            <rect x="17.5" y="10.5" width="2" height="3" rx="1"/>
-          </svg>
-        </div>
-        <h3>Treino Personalizado</h3>
-        <p>Planilha de treino desenvolvida pelo seu instrutor com base na sua avaliação física. Acompanhamento semanal de evolução e ajustes de acordo com seu progresso.</p>
-        <a href="https://wa.me/55349998808640?text=Quero saber mais sobre o Treino Personalizado" target="_blank" class="btn-sm">Saiba mais</a>
-      </div>
-
-      <div class="modalidade-card fade-up">
-        <div class="modal-icon">
-          <!-- Aulas Online: monitor com play -->
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polygon points="10 8 14 11 10 14 10 8"/></svg>
-        </div>
-        <h3>Aulas Online</h3>
-        <p>Treinos ao vivo ou gravados para você praticar em qualquer lugar. Toda a metodologia Studio Classic na palma da sua mão, com acompanhamento à distância.</p>
-        <a href="https://wa.me/55349998808640?text=Quero saber mais sobre as Aulas Online" target="_blank" class="btn-sm">Saiba mais</a>
-      </div>
-
-      <div class="modalidade-card fade-up" style="background: var(--secondary); border-color: transparent;">
-        <div class="modal-icon" style="background: rgba(0,0,0,0.15);">
-          <svg viewBox="0 0 24 24" style="stroke:#000"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-        </div>
-        <h3 style="color:#000">Comece hoje mesmo!</h3>
-        <p style="color:rgba(0,0,0,0.6)">Fale com nossa equipe pelo WhatsApp e descubra qual programa é ideal para o seu objetivo. Atendimento personalizado.</p>
-        <a href="https://wa.me/55349998808640?text=Olá! Gostaria de saber qual programa é ideal pra mim." target="_blank" class="btn-sm" style="background:#000;color:var(--secondary);">Falar com consultor →</a>
-      </div>
-
+  <div class="container diferenciais">
+    <div class="diferencial revelar">
+      <span class="icone" data-icone="halter"></span>
+      <h3>Equipamentos modernos</h3>
+      <p>Estrutura completa para treinar com segurança e conforto.</p>
+    </div>
+    <div class="diferencial revelar">
+      <span class="icone" data-icone="pessoa"></span>
+      <h3>Instrutores qualificados</h3>
+      <p>Gente que conhece o seu treino pelo nome, não pela ficha.</p>
+    </div>
+    <div class="diferencial revelar">
+      <span class="icone" data-icone="alvo"></span>
+      <h3>Resultado personalizado</h3>
+      <p>Avaliação física e metas claras desde o primeiro dia.</p>
     </div>
   </div>
 </section>
 
-<!-- ===== PLANOS ===== -->
-<section id="planos">
+<!-- ================= PROGRAMAS ================= -->
+<section class="secao secao-escura" id="programas">
   <div class="container">
-    <div class="section-header center">
-      <div class="section-tag">Planos</div>
-      <h2 class="section-title" style="color:#fff">Invista na sua saúde</h2>
-      <p class="section-subtitle" style="color:rgba(255,255,255,0.5);margin:0 auto">Escolha o plano que melhor se encaixa na sua rotina e objetivos. Todos incluem acesso completo à academia.</p>
-      <img src="logo_original_sem_fundo.png" alt="Studio Classic Academia" style="height: 66px; width: auto; margin: 2rem auto 0; display: block; opacity: 0.8;" />
+    <div class="cabecalho revelar">
+      <p class="etiqueta">Programas</p>
+      <h2 class="titulo">Encontre o programa certo para o seu objetivo</h2>
     </div>
-    <div class="planos-grid">
-
-      <div class="plano-card">
-        <div class="plano-name">Mensal</div>
-        <div class="plano-price"><span>R$</span> 129</div>
-        <div class="plano-period">por mês</div>
-        <div class="plano-divider"></div>
-        <ul class="plano-features">
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Acesso à academia</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Avaliação física inicial</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Planilha de treino</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Acompanhamento de instrutor</li>
-        </ul>
-        <a href="https://wa.me/55349998808640?text=Quero assinar o plano Mensal" target="_blank" class="btn-plano">Assinar plano</a>
-      </div>
-
-      <div class="plano-card popular">
-        <div class="popular-badge">⭐ Mais popular</div>
-        <div class="plano-name">Trimestral</div>
-        <div class="plano-price"><span>R$</span> 99</div>
-        <div class="plano-period">por mês · cobrado a cada 3 meses</div>
-        <div class="plano-divider"></div>
-        <ul class="plano-features">
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Tudo do plano Mensal</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Programa personalizado</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Reavaliação mensal</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Acesso às aulas online</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Economia de 23% vs mensal</li>
-        </ul>
-        <a href="https://wa.me/55349998808640?text=Quero assinar o plano Trimestral" target="_blank" class="btn-plano">Assinar plano</a>
-      </div>
-
-      <div class="plano-card">
-        <div class="plano-name">Anual</div>
-        <div class="plano-price"><span>R$</span> 79</div>
-        <div class="plano-period">por mês · cobrado anualmente</div>
-        <div class="plano-divider"></div>
-        <ul class="plano-features">
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Tudo do plano Trimestral</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Consulta nutricional</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Acesso a todos os programas</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Prioridade no atendimento</li>
-          <li class="plano-feature"><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Economia de 39% vs mensal</li>
-        </ul>
-        <a href="https://wa.me/55349998808640?text=Quero assinar o plano Anual" target="_blank" class="btn-plano">Assinar plano</a>
-      </div>
-
-    </div>
+    <div class="programas" id="listaProgramas"></div>
   </div>
 </section>
 
-<!-- ===== DEPOIMENTOS ===== -->
-<section id="depoimentos">
+<!-- ================= PLANOS ================= -->
+<section class="secao" id="planos">
   <div class="container">
-    <div class="section-header center">
-      <div class="section-tag">Depoimentos</div>
-      <h2 class="section-title">O que nossos alunos dizem</h2>
-      <p class="section-subtitle">Mais de 120 avaliações reais no Google. Veja o que quem treina com a gente tem a dizer.</p>
-      <img src="logo_original_sem_fundo.png" alt="Studio Classic Academia" style="height: 60px; width: auto; margin: 2rem auto 0; display: block; opacity: 0.85;" />
+    <div class="cabecalho cabecalho-centro revelar">
+      <p class="etiqueta">Planos</p>
+      <h2 class="titulo">Invista na sua saúde</h2>
+      <p class="cabecalho-sub">Todos os planos incluem acesso completo à academia.</p>
     </div>
-    <div class="carousel">
-      <div class="carousel-track" id="carouselTrack">
-        <div class="depoimento-card">
-          <div class="stars">★★★★★</div>
-          <p class="depoimento-text">"Instrutoras atenciosas, bons equipamentos, boa música e bom ambiente. Me sinto muito bem treinando aqui, recomendo demais!"</p>
-          <div class="depoimento-author">
-            <div class="author-avatar">M</div>
-            <div><div class="author-name">Maria Clara</div><div class="author-role">Aluna há 2 anos</div></div>
-          </div>
-        </div>
-        <div class="depoimento-card">
-          <div class="stars">★★★★★</div>
-          <p class="depoimento-text">"Instrutores ótimos, aulas melhores ainda. Nunca me senti tão motivado a treinar. O acompanhamento personalizado faz toda a diferença!"</p>
-          <div class="depoimento-author">
-            <div class="author-avatar">R</div>
-            <div><div class="author-name">Roberto Silva</div><div class="author-role">Aluno há 1 ano</div></div>
-          </div>
-        </div>
-        <div class="depoimento-card">
-          <div class="stars">★★★★★</div>
-          <p class="depoimento-text">"Lugar excelente, profissionais educados e competentes. Consegui meus resultados em 4 meses com o Projeto 120 Dias. Superou minhas expectativas!"</p>
-          <div class="depoimento-author">
-            <div class="author-avatar">A</div>
-            <div><div class="author-name">Ana Beatriz</div><div class="author-role">Aluna há 6 meses</div></div>
-          </div>
-        </div>
-        <div class="depoimento-card">
-          <div class="stars">★★★★★</div>
-          <p class="depoimento-text">"A Studio Classic mudou minha relação com o esporte. O ambiente é acolhedor, os instrutores são dedicados e os resultados falam por si só. Nota 10!"</p>
-          <div class="depoimento-author">
-            <div class="author-avatar">C</div>
-            <div><div class="author-name">Carlos Eduardo</div><div class="author-role">Aluno há 3 anos</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="carousel-controls">
-      <button class="carousel-btn" id="prevBtn">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div class="carousel-dots" id="carouselDots"></div>
-      <button class="carousel-btn" id="nextBtn">
-        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>
+    <div class="planos" id="listaPlanos"></div>
   </div>
 </section>
 
-<!-- ===== HORÁRIOS ===== -->
-<section id="horarios">
+<!-- ================= DEPOIMENTOS ================= -->
+<section class="secao secao-escura" id="depoimentos">
   <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Horários</div>
-      <h2 class="section-title">Funcionamento</h2>
-      <p class="section-subtitle">Horários atualizados. O melhor horário para treinar é das 6h às 9h e das 17h às 21h — menos movimentado às 14h.</p>
-    </div>
-    <div class="horarios-wrapper">
-      <div class="horarios-table fade-left">
-        <table id="horariosTable">
-          <thead>
-            <tr><th>Dias da semana</th><th>Horários</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Segunda-feira</td><td>06:00 às 21:00</td></tr>
-            <tr><td>Terça-feira</td><td>06:00 às 21:00</td></tr>
-            <tr><td>Quarta-feira</td><td>06:00 às 21:00</td></tr>
-            <tr><td>Quinta-feira</td><td>06:00 às 21:00</td></tr>
-            <tr><td>Sexta-feira</td><td>06:00 às 21:00</td></tr>
-            <tr><td>Sábado</td><td>08:00 às 14:00</td></tr>
-            <tr><td>Domingo</td><td>Fechado</td></tr>
-          </tbody>
-        </table>
+    <div class="cabecalho cabecalho-linha revelar">
+      <div>
+        <p class="etiqueta">Depoimentos</p>
+        <h2 class="titulo">Quem treina, recomenda</h2>
       </div>
-      <div class="horarios-info fade-right">
-        <div class="info-card">
-          <div class="info-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h4>Endereço</h4>
-          <p>Av. da Saudade, 1060<br>Jardim Novo Horizonte<br>Uberaba - MG, 38061-000</p>
-        </div>
-        <div class="info-card">
-          <div class="info-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42A2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11l-.95.95a16 16 0 0 0 6.13 6.13l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2z"/></svg>
-          </div>
-          <h4>Contato</h4>
-          <p>
-            <a href="tel:3433137979">(34) 3313-7979</a><br>
-            <a href="https://wa.me/55349998808640" target="_blank">WhatsApp: (34) 99880-8640</a>
-          </p>
-        </div>
-        <div class="info-card">
-          <div class="info-card-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h4>Dica de horário</h4>
-          <p>Para evitar espera, prefira treinar pela manhã (6h–9h) ou logo após as 17h. Às 14h a academia costuma estar bem tranquila!</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PARCERIAS ===== -->
-<section id="parcerias">
-  <div class="container">
-    <div class="parcerias-inner">
-      <div class="parcerias-text fade-left">
-        <div class="section-tag">Parcerias</div>
-        <h2 class="section-title" style="color:white">Vamos crescer juntos?</h2>
-        <p>Estamos abertos a parcerias estratégicas com marcas, profissionais de saúde, nutricionistas, empresas e criadores de conteúdo que compartilhem nossos valores.</p>
-        <p>Se você tem interesse em colaborar com a Studio Classic Academia, entre em contato pelo e-mail abaixo. Respondemos todas as propostas com atenção.</p>
-        <a href="mailto:studioclassicacade@gmail.com?subject=Proposta de Parceria - Studio Classic Academia" class="parcerias-cta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Propor parceria
-        </a>
-      </div>
-      <div class="parcerias-card fade-right scale-in">
-        <div class="parcerias-icon">🤝</div>
-        <h3>Entre em Contato</h3>
-        <p>Para propostas de parceria, colaborações ou projetos em conjunto, fale diretamente com nossa equipe pelo e-mail:</p>
-        <a href="mailto:studioclassicacade@gmail.com" class="parcerias-email">
-          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          studioclassicacade@gmail.com
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CONTATO ===== -->
-<section id="contato">
-  <div class="container">
-    <div class="section-header center">
-      <div class="section-tag">Contato</div>
-      <h2 class="section-title">Fale com a gente</h2>
-      <p class="section-subtitle">Tire suas dúvidas, agende uma visita ou saiba mais sobre nossos programas. Respondemos rapidamente!</p>
-    </div>
-    <div class="contato-grid">
-      <div class="fade-left">
-        <div class="mapa-wrapper">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.0!2d-47.9334!3d-19.7483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAv.+da+Saudade%2C+1060%2C+Jardim+Novo+Horizonte%2C+Uberaba+-+MG!5e0!3m2!1spt-BR!2sbr!4v1" allowfullscreen="" loading="lazy"></iframe>
-          <div class="mapa-label">
-            <strong>Studio Classic Academia</strong> · Av. da Saudade, 1060 - Uberaba/MG
-          </div>
-        </div>
-      </div>
-      <div class="contato-form fade-right">
-        <div class="form-group">
-          <label>Seu nome</label>
-          <input type="text" id="contactName" placeholder="Como podemos te chamar?" />
-        </div>
-        <div class="form-group">
-          <label>Telefone / WhatsApp</label>
-          <input type="tel" id="contactPhone" placeholder="(34) 9 0000-0000" />
-        </div>
-        <div class="form-group">
-          <label>Mensagem</label>
-          <textarea id="contactMsg" placeholder="Qual seu objetivo? Tem alguma dúvida?">Olá! Gostaria de saber mais sobre os programas da Studio Classic Academia.</textarea>
-        </div>
-        <button class="btn-form" onclick="sendWhatsApp()">
-          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          Enviar pelo WhatsApp
+      <div class="setas">
+        <button class="seta" id="depAnterior" aria-label="Depoimento anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="seta" id="depProximo" aria-label="Próximo depoimento">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </button>
       </div>
     </div>
   </div>
+  <div class="depoimentos" id="listaDepoimentos" tabindex="0" aria-label="Depoimentos de alunos"></div>
 </section>
 
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="footer-top">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="logo">
-            <img class="logo-img" src="logo_original_sem_fundo.png" alt="Studio Classic Academia Logo" style="height: 76px; width: auto;" />
-          </div>
-          <p class="footer-tagline">Dedicada a fornecer resultados personalizados para cada cliente em Uberaba - MG.</p>
-          <div class="footer-socials">
-            <a href="https://www.instagram.com/studioclassicacademia" target="_blank" class="social-btn" title="Instagram">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" fill="currentColor"/></svg>
-            </a>
-            <a href="https://www.facebook.com/academiastudioclassic" target="_blank" class="social-btn" title="Facebook">
-              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </a>
-            <a href="https://wa.me/55349998808640" target="_blank" class="social-btn" title="WhatsApp">
-              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            </a>
-            <a href="mailto:studioclassicacade@gmail.com" class="social-btn" title="E-mail">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
+<!-- ================= HORÁRIOS E LOCAL ================= -->
+<section class="secao" id="horarios">
+  <div class="container horarios-grid">
+    <div class="revelar">
+      <p class="etiqueta">Horários</p>
+      <h2 class="titulo">Quando treinar</h2>
+      <ul class="horarios" id="listaHorarios"></ul>
+      <p class="dica" data-info="dicaHorario"></p>
+    </div>
+
+    <div class="local revelar">
+      <div class="mapa">
+        <iframe id="mapa" title="Mapa da Studio Classic Academia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="local-info">
+        <div>
+          <h3>Endereço</h3>
+          <p data-info="enderecoCompleto"></p>
         </div>
-        <div class="footer-col">
-          <h5>Navegação</h5>
-          <ul>
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#sobre">Sobre Nós</a></li>
-            <li><a href="#modalidades">Modalidades</a></li>
-            <li><a href="#planos">Planos</a></li>
-            <li><a href="#depoimentos">Depoimentos</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Programas</h5>
-          <ul>
-            <li><a href="#modalidades">Projeto Vida</a></li>
-            <li><a href="#modalidades">Academia Personalizada</a></li>
-            <li><a href="#modalidades">Projeto 120 Dias</a></li>
-            <li><a href="#modalidades">Treino Personalizado</a></li>
-            <li><a href="#modalidades">Aulas Online</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Contato</h5>
-          <ul>
-            <li><a href="tel:3433137979">(34) 3313-7979</a></li>
-            <li><a href="https://wa.me/55349998808640" target="_blank">WhatsApp</a></li>
-            <li><a href="https://www.instagram.com/studioclassicacademia" target="_blank">@studioclassicacademia</a></li>
-            <li><a href="mailto:studioclassicacade@gmail.com">studioclassicacade@gmail.com</a></li>
-            <li><a href="#horarios">Horários</a></li>
-          </ul>
-        </div>
+        <a class="btn btn-contorno" id="comoChegar" target="_blank" rel="noopener">Como chegar</a>
       </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div class="container">
-      <div class="footer-bottom-inner">
-        <span>© 2025 <b>Studio Classic Academia</b>. Todos os direitos reservados.</span>
-        <span>Uberaba - MG · Av. da Saudade, 1060</span>
+</section>
+
+<!-- ================= PERGUNTAS ================= -->
+<section class="secao secao-escura" id="perguntas">
+  <div class="container perguntas-grid">
+    <div class="revelar">
+      <p class="etiqueta">Dúvidas</p>
+      <h2 class="titulo">Perguntas frequentes</h2>
+      <p class="cabecalho-sub">Não achou o que procurava? Chama no WhatsApp que a gente responde rapidinho.</p>
+    </div>
+    <div class="perguntas revelar" id="listaPerguntas"></div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section class="secao" id="contato">
+  <div class="container contato-grid">
+    <div class="revelar">
+      <p class="etiqueta">Contato</p>
+      <h2 class="titulo">Bora começar?</h2>
+      <p class="cabecalho-sub">Mande sua mensagem e ela abre direto no nosso WhatsApp.</p>
+
+      <ul class="contatos">
+        <li><span class="icone" data-icone="whats"></span><a data-wa="Olá!" target="_blank" rel="noopener" data-info="whatsappTexto"></a></li>
+        <li><span class="icone" data-icone="telefone"></span><a data-tel data-info="telefoneTexto"></a></li>
+        <li><span class="icone" data-icone="email"></span><a data-email data-info="email"></a></li>
+        <li><span class="icone" data-icone="instagram"></span><a data-insta target="_blank" rel="noopener"></a></li>
+      </ul>
+
+      <div class="parceria">
+        <h3>Parcerias</h3>
+        <p>Marcas, nutricionistas, profissionais de saúde e criadores de conteúdo: vamos crescer juntos.</p>
+        <a data-email="Proposta de parceria - Studio Classic" class="link-seta">Propor parceria →</a>
       </div>
     </div>
+
+    <form class="formulario revelar" id="formulario" novalidate>
+      <label>
+        <span>Seu nome</span>
+        <input type="text" name="nome" placeholder="Como podemos te chamar?" autocomplete="name" required />
+      </label>
+      <label>
+        <span>Seu objetivo</span>
+        <select name="objetivo">
+          <option>Emagrecer</option>
+          <option>Ganhar massa e força</option>
+          <option>Saúde e qualidade de vida</option>
+          <option>Voltar a treinar</option>
+          <option>Outro</option>
+        </select>
+      </label>
+      <label>
+        <span>Mensagem <small>(opcional)</small></span>
+        <textarea name="mensagem" rows="4" placeholder="Conte um pouco sobre você ou tire uma dúvida"></textarea>
+      </label>
+      <button class="btn btn-verde btn-grande" type="submit">
+        <span class="icone" data-icone="whats"></span>
+        Enviar pelo WhatsApp
+      </button>
+      <p class="form-erro" id="formErro" role="alert" hidden>Escreva seu nome para a gente saber com quem está falando.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+  <div class="container rodape-grid">
+    <div>
+      <img class="rodape-logo" src="img/logo.png" alt="Studio Classic Academia" width="800" height="230" loading="lazy" />
+      <p>Resultados personalizados para cada aluno em Uberaba - MG.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="#sobre">Sobre</a>
+      <a href="#programas">Programas</a>
+      <a href="#planos">Planos</a>
+      <a href="#horarios">Horários</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="redes">
+      <a data-insta target="_blank" rel="noopener" aria-label="Instagram"><span class="icone" data-icone="instagram"></span></a>
+      <a data-face target="_blank" rel="noopener" aria-label="Facebook"><span class="icone" data-icone="facebook"></span></a>
+      <a data-wa="Olá!" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="icone" data-icone="whats"></span></a>
+      <a data-email aria-label="E-mail"><span class="icone" data-icone="email"></span></a>
+    </div>
+  </div>
+  <div class="container rodape-base">
+    <span>© <span data-ano></span> Studio Classic Academia</span>
+    <span data-info="enderecoCurto"></span>
   </div>
 </footer>
 
-<!-- ===== WHATSAPP FLUTUANTE ===== -->
-<a href="https://wa.me/55349998808640?text=Olá! Vim pelo site e gostaria de mais informações." target="_blank" class="whatsapp-float" title="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+<!-- Botão flutuante do WhatsApp -->
+<a class="whats-flutuante" data-wa="Olá! Vim pelo site e gostaria de mais informações." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <span class="icone" data-icone="whats"></span>
 </a>
 
+<script src="conteudo.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

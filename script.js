@@ -1,303 +1,280 @@
-/* ===== HEADER SCROLL ===== */
-const header = document.getElementById('header');
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 50);
-});
+/* =====================================================================
+   FUNCIONAMENTO DO SITE — normalmente você não precisa mexer aqui.
+   Para mudar textos, preços e horários, edite conteudo.js.
+   ===================================================================== */
 
-/* ===== MENU MOBILE ===== */
-function toggleMenu() {
-  document.getElementById('hamburger').classList.toggle('active');
-  document.getElementById('mobileMenu').classList.toggle('open');
-}
-function closeMenu() {
-  document.getElementById('hamburger').classList.remove('active');
-  document.getElementById('mobileMenu').classList.remove('open');
-}
+(function () {
+  'use strict';
 
-/* ===== CURSOR PERSONALIZADO ===== */
-const cursor = document.createElement('div');
-cursor.className = 'cursor-dot';
-const cursorRing = document.createElement('div');
-cursorRing.className = 'cursor-ring';
-document.body.appendChild(cursor);
-document.body.appendChild(cursorRing);
-let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX; mouseY = e.clientY;
-  cursor.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-});
-function animateCursor() {
-  ringX += (mouseX - ringX) * 0.12;
-  ringY += (mouseY - ringY) * 0.12;
-  cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
-  requestAnimationFrame(animateCursor);
-}
-animateCursor();
-document.querySelectorAll('a, button, .modalidade-card, .plano-card, .carousel-btn').forEach(el => {
-  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); cursorRing.classList.add('hover'); });
-  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); cursorRing.classList.remove('hover'); });
-});
+  const $  = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  const esc = (txt) => String(txt ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ===== INTERSECTION OBSERVER (ANIMAÇÕES) ===== */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      if (e.target.hasAttribute('data-target')) startCounter(e.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in').forEach(el => observer.observe(el));
+  /* ---------------- ÍCONES ---------------- */
+  const traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const cheio = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" class="cheio">${d}</svg>`;
+  const ICONES = {
+    coracao:    traco('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/><path d="M3 12h4l2-3 3 6 2-3h4"/>'),
+    pessoa:     traco('<circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),
+    calendario: traco('<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>'),
+    halter:     traco('<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>'),
+    monitor:    traco('<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 7.5l4 2.5-4 2.5z"/>'),
+    estrela:    traco('<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>'),
+    alvo:       traco('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+    raio:       traco('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+    fogo:       traco('<path d="M12 22c4 0 7-2.7 7-7 0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 6 10 4 10 2 6 5 5 9.5 5 15c0 4.3 3 7 7 7z"/>'),
+    relogio:    traco('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    telefone:   traco('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
+    email:      traco('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>'),
+    check:      traco('<path d="M20 6L9 17l-5-5"/>'),
+    mais:       traco('<path d="M12 5v14M5 12h14"/>'),
+    instagram:  traco('<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/>'),
+    facebook:   cheio('<path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.1L14.2 2C10.8 2 10 4.5 10 6.2v2.3H7.5v3.9H10V22h4v-9.6h3l.5-3.9z"/>'),
+    whats:      cheio('<path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5v-.5c-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 .2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7a11.9 11.9 0 0 0 5.7 1.4C18.6 23.8 24 18.5 24 11.9c0-3.2-1.2-6.2-3.5-8.4z"/>'),
+  };
+  const icone = (nome) => ICONES[nome] || ICONES.estrela;
 
-/* ===== CONTADORES ANIMADOS ===== */
-const counterObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      document.querySelectorAll('[data-target]').forEach(startCounter);
-      counterObserver.disconnect();
-    }
-  });
-}, { threshold: 0.3 });
-const countersEl = document.querySelector('.counters');
-if (countersEl) counterObserver.observe(countersEl);
+  /* ---------------- LINKS DE CONTATO ---------------- */
+  const S = SITE;
+  const linkWhats = (msg) => `https://wa.me/${S.whatsapp}${msg ? '?text=' + encodeURIComponent(msg) : ''}`;
+  const enderecoCompleto = `${S.endereco.rua}, ${S.endereco.bairro}, ${S.endereco.cidade}, ${S.endereco.cep}`;
+  const enderecoMapa = `${S.nome}, ${S.endereco.rua}, ${S.endereco.cidade}`;
 
-function startCounter(el) {
-  if (el.dataset.counted) return;
-  el.dataset.counted = true;
-  const target = parseInt(el.getAttribute('data-target'));
-  const duration = 2000;
-  const start = performance.now();
-  function update(now) {
-    const elapsed = now - start;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const current = Math.floor(eased * target);
-    el.textContent = current;
-    if (progress < 1) { requestAnimationFrame(update); }
-    else { el.textContent = target + (target >= 10 ? '+' : ''); }
-  }
-  requestAnimationFrame(update);
-}
+  const extras = {
+    enderecoCompleto: `${S.endereco.rua}<br>${S.endereco.bairro}<br>${S.endereco.cidade} · ${S.endereco.cep}`,
+    enderecoCurto: `${S.endereco.rua} · ${S.endereco.cidade}`,
+  };
 
-/* ===== PARTÍCULAS HERO ===== */
-(function() {
-  const canvas = document.getElementById('heroCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W = canvas.width = window.innerWidth;
-  let H = canvas.height = window.innerHeight;
-  window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+  function ligarContatos() {
+    $$('[data-icone]').forEach((el) => { el.innerHTML = icone(el.dataset.icone); });
 
-  const particles = Array.from({ length: 55 }, () => ({
-    x: Math.random() * W, y: Math.random() * H,
-    r: Math.random() * 1.8 + 0.4,
-    vx: (Math.random() - 0.5) * 0.3,
-    vy: (Math.random() - 0.5) * 0.3,
-    alpha: Math.random() * 0.5 + 0.1
-  }));
-
-  let mx = W / 2, my = H / 2;
-  canvas.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    particles.forEach(p => {
-      p.x += p.vx + (mx - W/2) * 0.00006;
-      p.y += p.vy + (my - H/2) * 0.00006;
-      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(110,250,20,${p.alpha})`;
-      ctx.fill();
+    $$('[data-wa]').forEach((a) => { a.href = linkWhats(a.dataset.wa); });
+    $$('[data-tel]').forEach((a) => { a.href = 'tel:+55' + S.telefone; });
+    $$('[data-email]').forEach((a) => {
+      const assunto = a.dataset.email;
+      a.href = 'mailto:' + S.email + (assunto ? '?subject=' + encodeURIComponent(assunto) : '');
     });
-    // Connect nearby particles
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i+1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx*dx + dy*dy);
-        if (dist < 100) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(110,250,20,${0.06 * (1 - dist/100)})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
-      }
+    $$('[data-insta]').forEach((a) => {
+      a.href = 'https://www.instagram.com/' + S.instagram;
+      if (!a.children.length) a.textContent = '@' + S.instagram;
+    });
+    $$('[data-face]').forEach((a) => { a.href = S.facebook; });
+
+    $$('[data-info]').forEach((el) => {
+      const chave = el.dataset.info;
+      if (extras[chave]) { el.innerHTML = extras[chave]; return; }
+      const valor = chave.split('.').reduce((obj, k) => (obj ? obj[k] : undefined), S);
+      if (valor !== undefined) el.textContent = valor;
+    });
+
+    $$('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+    $('#mapa').src = 'https://www.google.com/maps?q=' + encodeURIComponent(enderecoMapa) + '&output=embed';
+    $('#comoChegar').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(enderecoMapa);
+  }
+
+  /* ---------------- HORÁRIOS E "ABERTO AGORA" ---------------- */
+  const paraMinutos = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+  const hojeIndice = () => (new Date().getDay() + 6) % 7; // 0 = segunda ... 6 = domingo
+  const curto = (dia) => dia.split('-')[0].toLowerCase();
+
+  function situacao() {
+    const agora = new Date();
+    const min = agora.getHours() * 60 + agora.getMinutes();
+    const i = hojeIndice();
+    const hoje = S.horarios[i];
+
+    if (!hoje.fechado && min >= paraMinutos(hoje.abre) && min < paraMinutos(hoje.fecha)) {
+      return { aberto: true, texto: 'Aberto agora', detalhe: `até ${hoje.fecha}` };
     }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-/* ===== TEXTO DIGITADO HERO ===== */
-(function() {
-  const el = document.getElementById('typedText');
-  if (!el) return;
-  const phrases = ['Emagrecer', 'Hipertrofiar', 'Ganhar saúde', 'Se superar', 'Transformar', 'Ficar em forma'];
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let deleting = false;
-
-  function type() {
-    const current = phrases[phraseIndex];
-    el.textContent = current.slice(0, charIndex);
-
-    if (!deleting) {
-      if (charIndex < current.length) {
-        charIndex += 1;
-        setTimeout(type, 100);
-      } else {
-        deleting = true;
-        setTimeout(type, 1500);
-      }
-    } else {
-      if (charIndex > 0) {
-        charIndex -= 1;
-        setTimeout(type, 70);
-      } else {
-        deleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        setTimeout(type, 300);
-      }
+    for (let d = 0; d < 7; d++) {
+      const dia = S.horarios[(i + d) % 7];
+      if (dia.fechado) continue;
+      if (d === 0 && min >= paraMinutos(dia.abre)) continue;
+      const quando = d === 0 ? 'hoje' : d === 1 ? 'amanhã' : curto(dia.dia);
+      return { aberto: false, texto: 'Fechado', detalhe: `abre ${quando} às ${dia.abre}` };
     }
+    return { aberto: false, texto: 'Fechado', detalhe: '' };
   }
 
-  type();
-})();
+  function montarHorarios() {
+    const i = hojeIndice();
+    $('#listaHorarios').innerHTML = S.horarios.map((h, n) => `
+      <li class="${n === i ? 'hoje' : ''}">
+        <span>${esc(h.dia)}${n === i ? ' <em>hoje</em>' : ''}</span>
+        <span>${h.fechado ? 'Fechado' : `${esc(h.abre)} – ${esc(h.fecha)}`}</span>
+      </li>`).join('');
 
-/* ===== CARROSSEL ===== */
-const track = document.getElementById('carouselTrack');
-const cards = track ? track.querySelectorAll('.depoimento-card') : [];
-const dotsContainer = document.getElementById('carouselDots');
-let currentSlide = 0;
-let cardsPerView = window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3;
-
-function updateCardsPerView() {
-  cardsPerView = window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3;
-  cards.forEach(c => {
-    c.style.flex = `0 0 calc(${100/cardsPerView}% - ${cardsPerView > 1 ? '1rem' : '0px'})`;
-  });
-  renderDots(); goTo(0);
-}
-function renderDots() {
-  if (!dotsContainer) return;
-  dotsContainer.innerHTML = '';
-  const total = Math.ceil(cards.length / cardsPerView);
-  for (let i = 0; i < total; i++) {
-    const d = document.createElement('div');
-    d.className = 'dot' + (i === 0 ? ' active' : '');
-    d.onclick = () => goTo(i);
-    dotsContainer.appendChild(d);
-  }
-}
-function goTo(index) {
-  if (!track || cards.length === 0) return;
-  const total = Math.ceil(cards.length / cardsPerView);
-  currentSlide = Math.max(0, Math.min(index, total - 1));
-  const cardWidth = cards[0].offsetWidth + 24;
-  track.style.transform = `translateX(-${currentSlide * cardsPerView * cardWidth}px)`;
-  dotsContainer && dotsContainer.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-}
-const nextBtn = document.getElementById('nextBtn');
-const prevBtn = document.getElementById('prevBtn');
-if (nextBtn) nextBtn.onclick = () => goTo(currentSlide + 1);
-if (prevBtn) prevBtn.onclick = () => goTo(currentSlide - 1);
-window.addEventListener('resize', updateCardsPerView);
-updateCardsPerView();
-setInterval(() => { if (cards.length > 0) goTo((currentSlide + 1) % Math.ceil(cards.length / cardsPerView)); }, 5000);
-
-/* ===== HORÁRIOS - ABERTO AGORA ===== */
-(function() {
-  const now = new Date();
-  const day = now.getDay();
-  const hour = now.getHours();
-  const rows = document.querySelectorAll('#horariosTable tbody tr');
-  const schedule = [
-    { open: null, close: null },
-    { open: 6, close: 21 }, { open: 6, close: 21 }, { open: 6, close: 21 },
-    { open: 6, close: 21 }, { open: 6, close: 21 }, { open: 8, close: 14 },
-  ];
-  const rowIndex = day === 0 ? 6 : day - 1;
-  const s = schedule[day];
-  const isOpen = s.open !== null && hour >= s.open && hour < s.close;
-  const row = rows[rowIndex];
-  if (row) {
-    row.classList.add('aberto-agora');
-    const badge = isOpen
-      ? '<span class="badge-aberto">● Aberto agora</span>'
-      : (s.open === null ? '<span class="badge-fechado">Fechado hoje</span>' : '<span class="badge-fechado">Fechado agora</span>');
-    row.cells[0].innerHTML += badge;
-  }
-})();
-
-/* ===== WHATSAPP CONTATO ===== */
-function sendWhatsApp() {
-  const name = document.getElementById('contactName').value.trim();
-  const phone = document.getElementById('contactPhone').value.trim();
-  const msg = document.getElementById('contactMsg').value.trim();
-  let text = msg;
-  if (name) text = `Olá! Meu nome é ${name}. ` + text;
-  if (phone) text += ` Meu telefone: ${phone}`;
-  window.open('https://wa.me/55349998808640?text=' + encodeURIComponent(text), '_blank');
-}
-
-/* ===== PARALLAX SUAVE NO HERO ===== */
-window.addEventListener('scroll', () => {
-  const scrolled = window.scrollY;
-  const heroContent = document.querySelector('.hero-content');
-  if (heroContent && scrolled < window.innerHeight) {
-    heroContent.style.transform = `translateY(${scrolled * 0.25}px)`;
-    heroContent.style.opacity = 1 - scrolled / (window.innerHeight * 0.8);
-  }
-});
-
-/* ===== MAGNETIC BUTTONS ===== */
-document.querySelectorAll('.btn-primary, .btn-cta, .btn-plano').forEach(btn => {
-  btn.addEventListener('mousemove', function(e) {
-    const rect = this.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    this.style.transform = `translate(${x * 0.2}px, ${y * 0.3}px)`;
-  });
-  btn.addEventListener('mouseleave', function() {
-    this.style.transform = '';
-  });
-});
-
-/* ===== TILT NOS CARDS ===== */
-document.querySelectorAll('.modalidade-card, .plano-card').forEach(card => {
-  card.addEventListener('mousemove', function(e) {
-    const rect = this.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    this.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`;
-  });
-  card.addEventListener('mouseleave', function() {
-    this.style.transform = '';
-  });
-});
-
-/* ===== SCROLL PROGRESS BAR ===== */
-const progressBar = document.getElementById('scrollProgress');
-if (progressBar) {
-  window.addEventListener('scroll', () => {
-    const total = document.body.scrollHeight - window.innerHeight;
-    progressBar.style.width = (window.scrollY / total * 100) + '%';
-  });
-}
-
-/* ===== SMOOTH REVEAL SEÇÃO PLANOS ===== */
-const planosObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.querySelectorAll('.plano-card').forEach((card, i) => {
-        setTimeout(() => card.classList.add('visible'), i * 150);
+    const atualizar = () => {
+      const s = situacao();
+      const hoje = S.horarios[hojeIndice()];
+      $$('[data-status]').forEach((el) => {
+        el.hidden = false;
+        el.className = 'status ' + (s.aberto ? 'aberto' : 'fechado');
+        el.textContent = s.texto;
       });
+      $$('[data-status-grande]').forEach((el) => {
+        el.className = 'cartao-hoje-status ' + (s.aberto ? 'aberto' : 'fechado');
+        el.innerHTML = `<span class="ponto"></span>${s.texto} <small>${esc(s.detalhe)}</small>`;
+      });
+      $$('[data-hoje]').forEach((el) => {
+        el.textContent = hoje.fechado ? `${hoje.dia}: fechado` : `${hoje.dia}: ${hoje.abre} às ${hoje.fecha}`;
+      });
+    };
+    atualizar();
+    setInterval(atualizar, 60 * 1000);
+  }
+
+  /* ---------------- LISTAS ---------------- */
+  function montarNumeros() {
+    $('#numeros').innerHTML = S.numeros.map((n) => `
+      <div class="cartao numero">
+        <strong><span data-contar="${Number(n.valor)}">${Number(n.valor)}</span>${esc(n.sufixo)}</strong>
+        <span>${esc(n.texto)}</span>
+      </div>`).join('') + `
+      <div class="cartao numero numero-google">
+        <strong>${esc(S.google.nota)}<span class="estrela-pequena">★</span></strong>
+        <span>nota no Google</span>
+      </div>`;
+  }
+
+  function montarFaixa() {
+    const itens = S.programas.map((p) => `<span>${esc(p.titulo)}</span><i>✦</i>`).join('');
+    $('#faixa').innerHTML = `<div>${itens}</div><div>${itens}</div>`;
+  }
+
+  function montarProgramas() {
+    $('#listaProgramas').innerHTML = S.programas.map((p) => `
+      <article class="programa revelar ${p.destaque ? 'programa-destaque' : ''}">
+        <span class="icone">${icone(p.icone)}</span>
+        <h3>${esc(p.titulo)}</h3>
+        <p>${esc(p.texto)}</p>
+        <a class="link-seta" href="${linkWhats('Olá! Quero saber mais sobre o ' + p.titulo + '.')}" target="_blank" rel="noopener">Quero saber mais →</a>
+      </article>`).join('');
+  }
+
+  function montarPlanos() {
+    const base = S.planos[0].preco;
+    $('#listaPlanos').innerHTML = S.planos.map((p) => {
+      const economia = Math.round((1 - p.preco / base) * 100);
+      return `
+      <article class="plano revelar ${p.destaque ? 'plano-destaque' : ''}">
+        ${p.destaque ? `<span class="plano-etiqueta">${esc(p.destaque)}</span>` : ''}
+        <h3>${esc(p.nome)}</h3>
+        <div class="preco"><small>R$</small>${esc(p.preco)}<span>/mês</span></div>
+        <p class="cobranca">${esc(p.cobranca)}${economia > 0 ? ` · <b>economize ${economia}%</b>` : ''}</p>
+        <ul>${p.itens.map((i) => `<li>${icone('check')}${esc(i)}</li>`).join('')}</ul>
+        <a class="btn ${p.destaque ? 'btn-verde' : 'btn-contorno'}" href="${linkWhats('Olá! Quero assinar o plano ' + p.nome + '.')}" target="_blank" rel="noopener">Quero este plano</a>
+      </article>`;
+    }).join('');
+  }
+
+  function montarDepoimentos() {
+    const lista = $('#listaDepoimentos');
+    lista.innerHTML = S.depoimentos.map((d) => `
+      <figure class="depoimento">
+        <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
+        <blockquote>“${esc(d.texto)}”</blockquote>
+        <figcaption>
+          <span class="avatar">${esc(d.nome.charAt(0))}</span>
+          <span><b>${esc(d.nome)}</b><small>${esc(d.detalhe)}</small></span>
+        </figcaption>
+      </figure>`).join('');
+
+    const passo = () => (lista.firstElementChild ? lista.firstElementChild.offsetWidth + 20 : 300);
+    $('#depAnterior').addEventListener('click', () => lista.scrollBy({ left: -passo(), behavior: 'smooth' }));
+    $('#depProximo').addEventListener('click', () => lista.scrollBy({ left: passo(), behavior: 'smooth' }));
+  }
+
+  function montarPerguntas() {
+    $('#listaPerguntas').innerHTML = S.perguntas.map((p, n) => `
+      <details ${n === 0 ? 'open' : ''}>
+        <summary>${esc(p.pergunta)}<span class="icone">${icone('mais')}</span></summary>
+        <p>${esc(p.resposta)}</p>
+      </details>`).join('');
+  }
+
+  /* ---------------- FORMULÁRIO → WHATSAPP ---------------- */
+  function ligarFormulario() {
+    const form = $('#formulario');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = form.nome.value.trim();
+      const erro = $('#formErro');
+      if (!nome) { erro.hidden = false; form.nome.focus(); return; }
+      erro.hidden = true;
+      const msg = form.mensagem.value.trim();
+      const texto = `Olá! Meu nome é ${nome}.\nObjetivo: ${form.objetivo.value}.` + (msg ? `\n${msg}` : '');
+      window.open(linkWhats(texto), '_blank', 'noopener');
+    });
+  }
+
+  /* ---------------- MENU, TOPO E ANIMAÇÕES ---------------- */
+  function ligarMenu() {
+    const btn = $('#menuBtn');
+    const menu = $('#menu');
+    const fechar = () => { document.body.classList.remove('menu-aberto'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', () => {
+      const aberto = document.body.classList.toggle('menu-aberto');
+      btn.setAttribute('aria-expanded', String(aberto));
+    });
+    $$('a', menu).forEach((a) => a.addEventListener('click', fechar));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+
+    const topo = $('#topo');
+    const aoRolar = () => topo.classList.toggle('rolado', window.scrollY > 20);
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    aoRolar();
+
+    // destaca no menu a seção que está na tela
+    const links = $$('.menu a[href^="#"]');
+    const vigia = new IntersectionObserver((entradas) => {
+      entradas.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach((s) => vigia.observe(s));
+  }
+
+  function ligarAnimacoes() {
+    const itens = $$('.revelar');
+    if (semMovimento || !('IntersectionObserver' in window)) { itens.forEach((el) => el.classList.add('visivel')); }
+    else {
+      const vigia = new IntersectionObserver((entradas) => {
+        entradas.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('visivel'); vigia.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      itens.forEach((el) => vigia.observe(el));
     }
-  });
-}, { threshold: 0.2 });
-const planosGrid = document.querySelector('.planos-grid');
-if (planosGrid) planosObserver.observe(planosGrid);
+
+    // contadores dos números
+    $$('[data-contar]').forEach((el) => {
+      const alvo = Number(el.dataset.contar);
+      if (semMovimento || alvo < 2) return;
+      el.textContent = '0';
+      const inicio = performance.now() + 300;
+      const passo = (t) => {
+        const p = Math.min(Math.max((t - inicio) / 1400, 0), 1);
+        el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    });
+  }
+
+  /* ---------------- INICIAR ---------------- */
+  montarNumeros();
+  montarFaixa();
+  montarProgramas();
+  montarPlanos();
+  montarDepoimentos();
+  montarPerguntas();
+  montarHorarios();
+  ligarContatos();
+  ligarFormulario();
+  ligarMenu();
+  ligarAnimacoes();
+})();
